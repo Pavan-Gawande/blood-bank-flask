@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="bb-page-header">
+  <div class="bb-page-actions ">
+    <a href="{{ url_for('donor_dashboard') }}" class="bb-btn">
+      ← Back to Dashboard
+    </a>
+  </div>
+  <div>
+    <h1 class="bb-page-title">Donation History</h1>
+    <p class="bb-page-subtitle">
+      A record of all your past donations and their details.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="bb-page-section">
+  <div class="bb-card bb-table-card">
+    <div class="bb-card-header">
+      <h2 class="bb-card-title">Search Donations</h2>
+    </div>
+
+    <div class="bb-search-form">
+      <form action="/donor/history" method="post">
+        <input type="text" name="donor_id" value="{{ donor_id if donor_id else '' }}"
+          placeholder="Enter Donor ID(Ex. DR0001)" class="bb-input" pattern="^(DR|dr)[0-9]{4}$">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+  <div class="bb-card bb-table-card">
+    <div class="bb-card-header">
+      <h2 class="bb-card-title">Your Donations</h2>
+    </div>
+
+    <div class="bb-table-wrapper">
+      <table class="bb-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Donor ID</th>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Last Donation Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in history %}
+          <tr>
+            <td>{{ d[0] }}</td>
+            <td>{{ d[1] }}</td>
+            <td>{{ d[2] }}</td>
+            <td>{{ d[3] }}</td>
+            <td>{{ d[4] }}</td>
+            <td>{{ d[5] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

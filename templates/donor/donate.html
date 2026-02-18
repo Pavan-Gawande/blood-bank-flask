@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="bb-page-header">
+  <div>
+    <h1 class="bb-page-title">Donate Blood</h1>
+    <p class="bb-page-subtitle">
+      Provide a few details to schedule your blood donation.
+    </p>
+  </div>
+</section>
+
+<section class="bb-page-section-actions">
+  <div class="bb-form-card">
+    {% if error %}
+    <div class="bb-alert bb-alert-error">
+      {{ error }}
+    </div>
+    {% endif %}
+    <form action="/donor/donate" method="POST" class="bb-form bb-form-vertical" id="bb-donate-form">
+      <div class="bb-form-grid">
+        <div class="bb-form-field">
+          <label for="name" class="bb-label">Full Name</label>
+          <input id="name" name="name" placeholder="Enter your full name" required class="bb-input"
+            pattern='^[A-Za-z ]+$' />
+        </div>
+
+        <div class="bb-form-field">
+          <label for="age" class="bb-label">Age</label>
+          <input id="age" name="age" type="number" placeholder="Enter your age" required class="bb-input"
+            pattern="^(1[89]|[2-5][0-9]|6[0-5])$" />
+
+        </div>
+
+        <div class="bb-form-field">
+          <label for="gender" class="bb-label">Gender</label>
+          <select id="gen" name="gender" required class="bb-select">
+            <option value="">Select gender</option>
+            <option>MALE</option>
+            <option>FEMALE</option>
+            <option>OTHER</option>
+          </select>
+        </div>
+
+        <div class="bb-form-field">
+          <label for="blood" class="bb-label">Blood Group</label>
+          <select id="blood" name="blood" required class="bb-select">
+            <option value="">Select blood group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+          </select>
+        </div>
+
+        <div class="bb-form-field">
+          <label for="phone" class="bb-label">Phone</label>
+          <input id="phone" name="phone" placeholder="Enter phone number" required class="bb-input"
+            pattern="^\d{10}$" />
+        </div>
+
+        <div class="bb-form-field">
+          <label for="city" class="bb-label">City</label>
+          <input id="city" name="city" placeholder="Enter your city" required class="bb-input" pattern='^[A-Za-z ]+$' />
+        </div>
+        <div class="bb-form-field">
+          <a class="bb-link-button bb-id-toggler" onclick="ToggleID()">Do you have Donor Id?</a>
+        </div>
+      </div>
+
+      <div class="bb-form-actions">
+        <button type="submit" class="bb-btn bb-btn-primary">
+          Confirm Donation
+        </button>
+
+        <a href="/donor" class="bb-btn">
+          Back to Dashboard
+        </a>
+      </div>
+    </form>
+    <form action="/donor/donate" method="POST" class="bb-form bb-form-vertical" style="display: none;"
+      id="bb-donate-id-form">
+      <input type="text" name="donor_id" value="{{ donor_id if donor_id else '' }}"
+        placeholder="Enter Donor ID(Ex. DR0001)" class="bb-input" pattern="^(DR|dr)[0-9]{4}$">
+      <div class="bb-form-field">
+        <a class="bb-link-button bb-id-toggler" onclick="ToggleID()">Don't have Donor Id?</a>
+      </div>
+      <div class="bb-form-actions">
+        <button type="submit" class="bb-btn bb-btn-primary">
+          Confirm Donation
+        </button>
+
+        <a href="/donor" class="bb-btn">
+          Back to Dashboard
+        </a>
+      </div>
+    </form>
+  </div>
+
+  {% if donor_id %}
+  <div class="bb-donate-id">
+    <h2 class="bb-donate-id-title">Thank You for Donating Blood!</h2>
+    <p>Your donation ID is: <span class="bb-donate-id-value">{{ donor_id }}</span></p>
+
+  </div>
+  {% endif %}
+</section>
+
+{% endblock %}

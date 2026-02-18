@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="bb-page-header">
+  <div class="bb-page-actions ">
+    <a href="{{ url_for('admin_dashboard') }}" class="bb-btn">
+      ← Back to Dashboard
+    </a>
+  </div>
+  <div>
+    <h1 class="bb-page-title">Blood Requests</h1>
+    <p class="bb-page-subtitle">
+      Track and review all active and historical blood requests.
+    </p>
+  </div>
+</section>
+
+<section class="bb-page-section">
+  <div class="bb-card bb-table-card">
+    <div class="bb-card-header">
+      <h2 class="bb-card-title">Requests Overview</h2>
+    </div>
+
+    <div class="bb-table-wrapper">
+      <table class="bb-table">
+        <thead>
+          <tr>
+            <th>Request ID</th>
+            <th>Receiver ID</th>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Units</th>
+            <th>Requested At</th>
+            <th>Dispatched</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for req in requests %}
+          <tr>
+            <td>{{ req[0] }}</td>
+            <td>{{ req[1] }}</td>
+            <td>{{ req[2] }}</td>
+            <td>{{ req[3] }}</td>
+            <td>{{ req[4] }}</td>
+            <td>{{ req[5] }}</td>
+            <td>{{ req[6] }}</td>
+            <td>{{ req[7] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

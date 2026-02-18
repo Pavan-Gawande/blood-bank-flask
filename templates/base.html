@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Bank Management</title>
+
+  <!-- Modern, clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  
+</head>
+<body class="bb-body">
+  <div class="bb-app-shell">
+    <header class="bb-navbar">
+      <div class="bb-navbar-left">
+        <a class="bb-brand" href="/">
+          <span class="bb-brand-mark">BB</span>
+          <div class="bb-brand-text">
+            <span class="bb-brand-title">G1 Blood Bank</span>
+            <span class="bb-brand-subtitle">Blood Donation Platform</span>
+          </div>
+        </a>
+      </div>
+      <nav class="bb-navbar-links">
+        <a href="/" class="bb-nav-link"></a>
+      </nav>
+    </header>
+
+    <main class="bb-main">
+      <div class="bb-main-inner">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer class="bb-footer">
+      <span>&copy; {{ 2026 }} G1 Blood Bank. All rights reserved.</span>
+      <span class="bb-footer-note">Secure, reliable blood management for donors and receivers.</span>
+    </footer>
+  </div>
+  
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="bb-page-header">
+  <div>
+    <h1 class="bb-page-title">Request Blood</h1>
+    <p class="bb-page-subtitle">
+      Submit a new blood request with patient and contact details.
+    </p>
+  </div>
+</section>
+
+<section class="bb-page-section-actions">
+  <div class="bb-form-card">
+    {% if error %}
+    <div class="bb-alert bb-alert-error">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    <form action="/receiver/request" method="POST" class="bb-form bb-form-vertical" id="bb-request-form">
+      <div class="bb-form-grid">
+        <div class="bb-form-field">
+          <label for="name" class="bb-label">Full Name</label>
+          <input id="name" name="name" placeholder="Enter receiver name" required class="bb-input"
+            pattern="^[A-Za-z ]+$" />
+        </div>
+
+        <div class="bb-form-field">
+          <label for="age" class="bb-label">Age</label>
+          <input id="age" name="age" type="number" placeholder="Enter age" required class="bb-input"
+            pattern="^(1[89]|[2-5][0-9]|6[0-5])$" />
+        </div>
+
+        <div class="bb-form-field">
+          <label for="gender" class="bb-label">Gender</label>
+          <select id="gen" name="gender" required class="bb-select">
+            <option value="">Select gender</option>
+            <option>MALE</option>
+            <option>FEMALE</option>
+            <option>OTHER</option>
+          </select>
+        </div>
+
+        <div class="bb-form-field">
+          <label for="blood" class="bb-label">Blood Group</label>
+          <select id="blood" name="blood" required class="bb-select">
+            <option value="">Select blood group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+          </select>
+        </div>
+
+        <div class="bb-form-field">
+          <label for="units" class="bb-label">Units Required</label>
+          <input id="units" name="units" type="number" placeholder="Number of units" required class="bb-input"
+            pattern="^[1-9]\d*$" />
+        </div>
+
+        <div class="bb-form-field">
+          <label for="phone" class="bb-label">Phone</label>
+          <input id="phone" name="phone" placeholder="Enter phone number" required class="bb-input"
+            pattern="^\d{10}$" />
+        </div>
+      </div>
+
+      <div class="bb-form-field">
+        <label for="city" class="bb-label">City</label>
+        <input id="city" name="city" placeholder="Enter city name" required class="bb-input" pattern="^[A-Za-z ]+$" />
+      </div>
+
+      <div class="bb-form-field">
+        <a class="bb-link-button bb-id-toggler" onclick="ToggleID()">Don't have Receiver Id?</a>
+      </div>
+
+      <div class="bb-form-actions">
+        <button type="submit" class="bb-btn bb-btn-primary">
+          Submit Request
+        </button>
+        <a href="/receiver" class="bb-btn">
+          Back to Dashboard
+        </a>
+      </div>
+    </form>
+    <form action="/receiver/request" method="POST" class="bb-form bb-form-vertical" style="display: none;"
+      id="bb-request-id-form">
+      <div class="bb-form-field">
+        <label for="rec_id" class="bb-label">Receiver ID</label>
+        <input id="rec_id" name="rec_id" placeholder="Enter Receiver ID(Ex. RC0001)" required class="bb-input"
+          pattern="^(RC|rc)[0-9]{4}$" />
+      </div>
+
+      <div class="bb-form-field">
+        <label for="units" class="bb-label">Units Required</label>
+        <input id="units" name="units" type="number" placeholder="Number of units" required class="bb-input"
+          pattern="^[1-9]\d*$" />
+      </div>
+
+      <div class="bb-form-field">
+        <a class="bb-link-button bb-id-toggler" onclick="ToggleID()">Don't have Receiver Id?</a>
+      </div>
+      <div class="bb-form-actions">
+        <button type="submit" class="bb-btn bb-btn-primary">
+          Submit Request
+        </button>
+
+        <a href="/receiver" class="bb-btn">
+          Back to Dashboard
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <div class="bb-request-response">
+    {% if rec_id %}
+    <div class="bb-donate-id">
+      <h2 class="bb-donate-id-title">Thank You for Requesting Blood!</h2>
+      {% if stats %}
+      <h3 class="bb-donate-id-title">{{ stats[0] }}/{{ stats[1] }} Dispatched</h3>
+      {% endif %}
+      <p>Your Receiver ID is: <span class="bb-donate-id-value">{{ rec_id }}</span></p>
+
+    </div>
+    {% endif %}
+
+    {% if donors %}
+    <div class="bb-donor-info">
+      <h2 class="bb-donor-info-title">We dont have enough blood in stock</h2>
+      <p class="bb-donor-info-text">
+        Please contact below donors with matching bloog group for more
+      </p>
+      <div class="bb-card bb-table-card">
+        <div class="bb-table-wrapper">
+          <table class="bb-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Contact</th>
+                <th>City</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in donors %}
+              <tr>
+                <td>{{ d[0] }}</td>
+                <td>{{ d[1] }}</td>
+                <td>{{ d[2] }}</td>
+                <td>{{ d[3] }}</td>
+                <td>{{ d[4] }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="bb-page-header">
+  <div class="bb-page-actions ">
+    <a href="{{ url_for('admin_dashboard') }}" class="bb-btn">
+      ← Back to Dashboard
+    </a>
+  </div>
+  <div>
+    <h1 class="bb-page-title">Receiver Details</h1>
+    <p class="bb-page-subtitle">
+      Overview of receivers and corresponding blood unit requirements.
+    </p>
+  </div>
+</section>
+
+<section class="bb-page-section">
+  <div class="bb-card bb-table-card">
+    <div class="bb-card-header">
+      <h2 class="bb-card-title">Search Receiver</h2>
+    </div>
+
+    <div class="bb-search-form">
+      <form action="/admin/receivers" method="post">
+        <input type="text" name="rec_id" value="{{ rec_id if rec_id else '' }}"
+          placeholder="Enter Receiver ID(Ex. RC0001)" class="bb-input" pattern="^(RC|rc)[0-9]{4}$">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+  <div class="bb-card bb-table-card">
+    <div class="bb-card-header">
+      <h2 class="bb-card-title">Past Requests</h2>
+    </div>
+
+    <div class="bb-table-wrapper">
+      <table class="bb-table">
+        <thead>
+          <tr>
+            <th>RequestID</th>
+            <th>ReceiverID</th>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Units</th>
+            <th>Requested At</th>
+            <th>Dispatched</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in history %}
+          <tr>
+            <td>{{ r[0] }}</td>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+            <td>{{ r[3] }}</td>
+            <td>{{ r[4] }}</td>
+            <td>{{ r[5] }}</td>
+            <td>{{ r[6] }}</td>
+            <td>{{ r[7] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bb-login-container">
+  <section class="bb-page-header">
+    <div>
+      <h1 class="bb-page-title">Welcome to G1 Blood Bank</h1>
+      <p class="bb-page-subtitle">Secure portal for blood donors, and receivers.</p>
+    </div>
+  </section>
+
+  {% if error %}
+    <div class="bb-alert bb-alert-error">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  <!-- Role Selection Cards -->
+  <div id="role-selection" class="bb-role-selection">
+    <section class="bb-dashboard-grid">
+      <button type="button" class="bb-card bb-card-link bb-role-card" data-role="donor" onclick="selectRole('donor')">
+        <div class="bb-card-icon bb-card-icon-donor"></div>
+        <h2 class="bb-card-title">Donor</h2>
+        <p class="bb-card-text">Sign in to donate blood and save lives</p>
+      </button>
+      <button type="button" class="bb-card bb-card-link bb-role-card" data-role="receiver" onclick="selectRole('receiver')">
+        <div class="bb-card-icon bb-card-icon-receiver"></div>
+        <h2 class="bb-card-title">Receiver</h2>
+        <p class="bb-card-text">Sign in to request blood for patients</p>
+      </button>
+    </section>
+  </div>
+
+  <!-- Credential Form -->
+  <form id="login-form" method="POST" class="bb-form-card" style="display: none;">
+    <input type="hidden" id="role-input" name="role" required />
+
+    <div class="bb-form bb-form-vertical">
+      <div class="bb-form-field">
+        <label for="username" class="bb-label">Username</label>
+        <input id="username" type="text" name="username" placeholder="Enter your username" required class="bb-input" />
+      </div>
+
+      <div class="bb-form-field">
+        <label for="password" class="bb-label">Password</label>
+        <input id="password" type="password" name="password" placeholder="Enter your password" required class="bb-input" />
+      </div>
+
+      <div class="bb-form-actions">
+        <button type="button" id="change-role-btn" class="bb-btn bb-btn-primary" onclick="goBack()">
+          Back
+        </button>
+        <button type="submit" class="bb-btn bb-btn-primary">
+          Sign in
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
+

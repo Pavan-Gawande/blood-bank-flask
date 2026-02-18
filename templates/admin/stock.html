@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="bb-page-header">
+  <div class="bb-page-actions ">
+    <a href="{{ url_for('admin_dashboard') }}" class="bb-btn">
+      ← Back to Dashboard
+    </a>
+  </div>
+  <div>
+    <h1 class="bb-page-title">Blood Stock</h1>
+    <p class="bb-page-subtitle">
+      Overview of available blood units across all blood groups.
+    </p>
+  </div>
+</section>
+
+<section class="bb-page-section">
+  <div class="bb-card bb-table-card">
+    <div class="bb-card-header">
+      <h2 class="bb-card-title">Current Inventory</h2>
+    </div>
+
+    <div class="bb-table-wrapper">
+      <table class="bb-table">
+        <thead>
+          <tr>
+            <th>Blood Group</th>
+            <th>Units</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for bg, units in stock.items() %}
+          <tr>
+            <td>{{ bg }}</td>
+            <td>{{ units }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

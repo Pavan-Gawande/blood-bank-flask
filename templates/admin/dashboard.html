@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="bb-page-header">
+  <div>
+    <h1 class="bb-page-title">Admin Dashboard</h1>
+    <p class="bb-page-subtitle">
+      Monitor blood stock, donors, receivers, and all incoming requests from a single, secure dashboard.
+    </p>
+  </div>
+</section>
+
+<section class="bb-dashboard-grid">
+  <a href="/admin/stock" class="bb-card bb-card-link">
+    <div class="bb-card-icon bb-card-icon-stock"></div>
+    <h2 class="bb-card-title">Blood Stock</h2>
+    <p class="bb-card-text">View and track available units across all blood groups in real time.</p>
+  </a>
+
+  <a href="/admin/donors" class="bb-card bb-card-link">
+    <div class="bb-card-icon bb-card-icon-donor"></div>
+    <h2 class="bb-card-title">Donors</h2>
+    <p class="bb-card-text">Access donor records and maintain a healthy, active donor pool.</p>
+  </a>
+
+  <a href="/admin/receivers" class="bb-card bb-card-link">
+    <div class="bb-card-icon bb-card-icon-receiver"></div>
+    <h2 class="bb-card-title">Receivers</h2>
+    <p class="bb-card-text">Review receiver details and ensure accurate matching for each request.</p>
+  </a>
+
+  <a href="/admin/requests" class="bb-card bb-card-link">
+    <div class="bb-card-icon bb-card-icon-requests"></div>
+    <h2 class="bb-card-title">Blood Requests</h2>
+    <p class="bb-card-text">Track and manage all incoming blood requests efficiently.</p>
+  </a>
+</section>
+
+<section class="bb-page-section">
+  <div class="bb-info-banner">
+    <h3>Operational Overview</h3>
+    <p>
+      Use the modules above to keep blood stock healthy, stay compliant, and respond quickly to urgent cases.
+    </p>
+  </div>
+</section>
+{% endblock %}

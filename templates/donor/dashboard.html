@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<section class="bb-page-header">
+  <div>
+    <h1 class="bb-page-title">Donor Dashboard</h1>
+    <p class="bb-page-subtitle">
+      Help save lives by scheduling donations and tracking your contribution history.
+    </p>
+  </div>
+</section>
+
+<section class="bb-dashboard-grid">
+  <a href="/donor/donate" class="bb-card bb-card-link">
+    <div class="bb-card-icon bb-card-icon-donor"></div>
+    <h2 class="bb-card-title">Donate Blood</h2>
+    <p class="bb-card-text">Submit a quick donation form and we'll take care of the rest.</p>
+  </a>
+
+  <a href="/donor/history" class="bb-card bb-card-link">
+    <div class="bb-card-icon bb-card-icon-history"></div>
+    <h2 class="bb-card-title">Donation History</h2>
+    <p class="bb-card-text">View your previous donations and stay informed about your impact.</p>
+  </a>
+</section>
+
+<section class="bb-page-section">
+  <div class="bb-info-banner">
+    <h3>Thank you for being a donor</h3>
+    <p>Every unit you donate supports patients and hospitals when they need it most.</p>
+  </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="bb-page-header">
+  <div>
+    <h1 class="bb-page-title">Receiver Dashboard</h1>
+    <p class="bb-page-subtitle">
+      Request blood units securely and keep track of the status of your previous requests.
+    </p>
+  </div>
+</section>
+
+<section class="bb-dashboard-grid">
+  <a href="/receiver/request" class="bb-card bb-card-link">
+    <div class="bb-card-icon bb-card-icon-receiver"></div>
+    <h2 class="bb-card-title">Request Blood</h2>
+    <p class="bb-card-text">Submit a new blood request with all the required details.</p>
+  </a>
+
+  <a href="/receiver/history" class="bb-card bb-card-link">
+    <div class="bb-card-icon bb-card-icon-history"></div>
+    <h2 class="bb-card-title">Request History</h2>
+    <p class="bb-card-text">Review and monitor the status of your previous requests.</p>
+  </a>
+</section>
+
+<section class="bb-page-section">
+  <div class="bb-info-banner">
+    <h3>Support when it matters</h3>
+    <p>Our team works to ensure every urgent request is handled with care and priority.</p>
+  </div>
+</section>
+{% endblock %}
+
